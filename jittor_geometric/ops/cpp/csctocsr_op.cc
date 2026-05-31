@@ -12,7 +12,7 @@ namespace jittor {
 CsctocsrOp::CsctocsrOp(Var* column_offset_,Var* row_indices_,Var* row_offset_,Var* column_indices_,Var* dst_, Var* src_):
 column_offset(column_offset_),row_indices(row_indices_),row_offset(row_offset_),column_indices(column_indices_),dst(dst_),src(src_){
     flags.set(NodeFlags::_cpu, 1);
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     output = create_output(nullptr,row_offset->dtype());
 }
 

@@ -19,7 +19,7 @@ namespace jittor {
 SampleprocessingOp::SampleprocessingOp(int fanout_i_,Var* csc_layer_dst_,Var* csc_layer_column_offset_,Var* csc_layer_row_indices_,Var* csc_global_column_offset_,Var* csc_global_row_indices_):
 fanout_i(fanout_i_), csc_layer_dst(csc_layer_dst_), csc_layer_column_offset(csc_layer_column_offset_), csc_layer_row_indices(csc_layer_row_indices_), csc_global_column_offset(csc_global_column_offset_), csc_global_row_indices(csc_global_row_indices_){
     flags.set(NodeFlags::_cpu, 1);
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     output = create_output(nullptr,csc_layer_row_indices->dtype());
         
 }

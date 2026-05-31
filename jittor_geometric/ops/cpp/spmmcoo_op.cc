@@ -50,7 +50,7 @@ static inline cudaDataType get_dtype(NanoString dtype) {
 
 SpmmcooOp::SpmmcooOp(Var* outputVar_, Var* x_, Var* row_indices_,Var* col_indices_,Var* value_,int A_row_,int A_col_)
     : outputVar(outputVar_), x(x_),row_indices(row_indices_), col_indices(col_indices_), value(value_),A_row(A_row_),A_col(A_col_) {
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     flags.set(NodeFlags::_cpu, 0); 
     flags.set(NodeFlags::_manual_set_vnbb);
     ASSERT(x->dtype().is_float() && outputVar->dtype().is_float()) << "type of two inputs should be the same";

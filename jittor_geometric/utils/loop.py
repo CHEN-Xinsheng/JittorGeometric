@@ -123,14 +123,16 @@ def add_remaining_self_loops(edge_index,
 
     loop_index = jt.arange(0, N, dtype=row.dtype)
     loop_index = loop_index.unsqueeze(0).repeat(2, 1)
-    edge_index = jt.concat([edge_index[:, mask], loop_index], dim=1)
+    _idx_keep = jt.nonzero(mask).flatten()  # patched: avoid ACL bool-mask getitem
+    edge_index = jt.concat([edge_index[:, _idx_keep], loop_index], dim=1)
 
     if edge_weight is not None:
         inv_mask = jt.logical_not(mask)
         loop_weight = init.constant((N, ), edge_weight.dtype, fill_value)
-        remaining_edge_weight = edge_weight[inv_mask]
+        _idx_inv = jt.nonzero(inv_mask).flatten()  # patched
+        remaining_edge_weight = edge_weight[_idx_inv]
         if remaining_edge_weight.numel() > 0:
-            loop_weight[row[inv_mask]] = remaining_edge_weight
-        edge_weight = jt.concat([edge_weight[mask], loop_weight], dim=0)
+            loop_weight[row[_idx_inv]] = remaining_edge_weight
+        edge_weight = jt.concat([edge_weight[_idx_keep], loop_weight], dim=0)
 
     return edge_index, edge_weight

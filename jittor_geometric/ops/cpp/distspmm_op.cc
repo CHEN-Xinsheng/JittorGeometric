@@ -58,7 +58,7 @@ static inline cusparseOperation_t get_trans_type(bool trans) {
 
 DistspmmOp::DistspmmOp(Var* outputVar_, Var* x_, Var* col_indices_,Var* value_,Var* row_offset_,int A_row_,int A_col_,bool trans_A_,bool trans_B_)
     : outputVar(outputVar_), x(x_), col_indices(col_indices_), value(value_),row_offset(row_offset_),A_row(A_row_),A_col(A_col_),trans_A(trans_A_),trans_B(trans_B_){
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     flags.set(NodeFlags::_cpu, 0); 
     flags.set(NodeFlags::_manual_set_vnbb);
     ASSERT(x->dtype().is_float() && outputVar->dtype().is_float()) << "type of two inputs should be the same";

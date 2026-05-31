@@ -13,7 +13,7 @@ namespace jittor {
 EdgetovertexOp::EdgetovertexOp(Var* outputVar_, Var* x_, Var* indices_,Var* offset_, int flag_) :
     outputVar(outputVar_), x(x_), indices(indices_),offset(offset_),flag(flag_) {
     flags.set(NodeFlags::_cpu, 1);
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     output = create_output(nullptr, x->dtype());
 }
 

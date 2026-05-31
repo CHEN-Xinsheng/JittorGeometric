@@ -20,7 +20,7 @@ GetweightOp::GetweightOp(int vtx_size_, Var* csc_layer_dst_, Var* csc_layer_src_
       csc_layer_row_indices(csc_layer_row_indices_),
       csc_layer_edge_weight(csc_layer_edge_weight_){
     flags.set(NodeFlags::_cpu, 1);
-    flags.set(NodeFlags::_cuda, 1);
+    // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
     output = create_output(nullptr,csc_layer_edge_weight->dtype());
         
 }

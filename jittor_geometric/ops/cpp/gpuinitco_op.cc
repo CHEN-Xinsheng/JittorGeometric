@@ -14,7 +14,7 @@ namespace jittor {
     GpuinitcoOp::GpuinitcoOp(int dst_size_,int fanout_,Var* dst_,Var* csc_layer_column_offset_,Var* csc_global_column_offset_):
     dst_size(dst_size_), fanout(fanout_),dst(dst_),csc_layer_column_offset(csc_layer_column_offset_), csc_global_column_offset(csc_global_column_offset_){
         flags.set(NodeFlags::_cpu, 1);
-        flags.set(NodeFlags::_cuda, 1);
+        // flags.set(NodeFlags::_cuda, 1);  // patched: disable cuda flag so jittor compiles cpu jit path under ACL backend
         output = create_output(nullptr,dst->dtype());
         
     }
